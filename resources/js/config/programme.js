@@ -35,6 +35,9 @@ export const blackFridayOffer = {
   label: 'Black Friday offer',
   percentOff: 23,
   price: 500,
+  // Faith, 30 Nov 2026: "pay in full" no longer applies to the offer;
+  // "Pay £250 to secure your spot."
+  securePlaceAmount: 250,
 }
 
 export function offerIsActive(now = new Date()) {
