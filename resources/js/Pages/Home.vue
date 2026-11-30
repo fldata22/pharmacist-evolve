@@ -111,8 +111,9 @@
             <div class="mb-6">
               <p v-if="offerActive" class="inline-flex items-center px-3 py-1 mb-2 rounded-full bg-gray-900 text-white text-xs font-bold uppercase tracking-wide">{{ blackFridayOffer.label }}: {{ blackFridayOffer.percentOff }}% off</p>
               <p class="text-3xl font-bold text-gray-900">
-                <span v-if="offerActive" class="text-xl font-semibold text-gray-400 line-through mr-2">£{{ programme.price }}</span>£{{ currentPrice() }} <span class="text-base font-medium text-gray-500">upfront</span>
+                <span v-if="offerActive" class="text-xl font-semibold text-gray-400 line-through mr-2">£{{ programme.price }}</span>£{{ currentPrice() }} <span v-if="!offerActive" class="text-base font-medium text-gray-500">upfront</span>
               </p>
+              <p v-if="offerActive" class="text-gray-700 text-sm font-medium">Pay £{{ blackFridayOffer.securePlaceAmount }} to secure your spot.</p>
               <p class="text-gray-500 text-sm">or {{ programme.instalments.count }} monthly payments of £{{ programme.instalments.amount }} (£{{ programme.instalments.count * programme.instalments.amount }} total).</p>
             </div>
             <Link href="/for-pharmacists" class="inline-flex items-center justify-center px-6 py-3 bg-orange-600 text-white font-semibold rounded-xl hover:bg-orange-700 transition-colors">

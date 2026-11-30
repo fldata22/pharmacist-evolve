@@ -2,6 +2,18 @@
   <AppLayout>
     <Head :title="`For Pharmacists | ${programme.name}`" />
 
+    <!-- Black Friday offer, top of page -->
+    <div v-if="offerActive" class="bg-gray-900 text-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-center gap-1 sm:gap-3 text-center">
+        <span class="font-bold text-orange-300 uppercase tracking-wide text-sm">{{ blackFridayOffer.label }}</span>
+        <span>
+          {{ blackFridayOffer.percentOff }}% off: <span class="font-semibold">£{{ blackFridayOffer.price }}</span> instead of <span class="line-through text-gray-400">£{{ programme.price }}</span>.
+          Pay £{{ blackFridayOffer.securePlaceAmount }} to secure your spot.
+        </span>
+        <a :href="programme.enrolUrl" target="_blank" rel="noopener noreferrer" class="font-semibold text-orange-300 underline underline-offset-2 hover:text-white">Enrol now</a>
+      </div>
+    </div>
+
     <!-- Hero -->
     <section class="relative bg-gradient-to-br from-slate-50 via-orange-50 to-amber-50 overflow-hidden">
       <div class="absolute inset-0 pointer-events-none">
@@ -168,17 +180,18 @@
         <div v-if="offerActive" class="mb-8 rounded-2xl bg-gray-900 text-white px-6 py-4 text-center">
           <span class="font-bold text-orange-300 uppercase tracking-wide text-sm">{{ blackFridayOffer.label }}</span>
           <span class="mx-2">&middot;</span>
-          {{ blackFridayOffer.percentOff }}% off when you pay in full: £{{ blackFridayOffer.price }} instead of £{{ programme.price }}.
+          {{ blackFridayOffer.percentOff }}% off: £{{ blackFridayOffer.price }} instead of £{{ programme.price }}. Pay £{{ blackFridayOffer.securePlaceAmount }} to secure your spot.
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="rounded-3xl p-8 border-2 border-orange-600 bg-gradient-to-br from-orange-50 to-amber-50 relative">
-            <span class="absolute -top-3 left-8 px-3 py-1 rounded-full bg-orange-600 text-white text-xs font-bold uppercase tracking-wide">Pay in full</span>
+            <span class="absolute -top-3 left-8 px-3 py-1 rounded-full bg-orange-600 text-white text-xs font-bold uppercase tracking-wide">{{ offerActive ? blackFridayOffer.label : 'Pay in full' }}</span>
             <p class="text-5xl font-bold text-gray-900 mb-2">
               <span v-if="offerActive" class="block text-2xl font-semibold text-gray-400 line-through mb-1">£{{ programme.price }}</span>
               £{{ currentPrice() }}
             </p>
-            <p class="text-gray-600">Upfront for the full six-week programme.</p>
+            <p v-if="offerActive" class="text-gray-600">For the full six-week programme. Pay £{{ blackFridayOffer.securePlaceAmount }} to secure your spot.</p>
+            <p v-else class="text-gray-600">Upfront for the full six-week programme.</p>
           </div>
 
           <div class="rounded-3xl p-8 border border-gray-200 bg-white">
